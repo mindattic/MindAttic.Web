@@ -8,6 +8,12 @@ The MindAttic web family's four static sites: hand-made single pages that load t
 
 Try it: [mindattic.com](https://mindattic.com), [ryandebraal.com](https://ryandebraal.com), [mindatticcares.com](https://mindatticcares.com/), [mindattic.com/hyperspace](https://mindattic.com/hyperspace/)
 
+## Scope
+
+The complete product, every epic, feature and story across the four sites, built or not, is in [SPEC.md](SPEC.md).
+The current finish line, all four sites on the shared Components widgets (MS-80), is in [RELEASE.md](RELEASE.md);
+after it comes the last milestone, MS-161, which proves every site's behaviour with automated checks.
+
 ## Why
 
 - One change to a font, logo or effect reaches every site that uses it, with one release tag.

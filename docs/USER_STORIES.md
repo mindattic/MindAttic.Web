@@ -53,3 +53,41 @@ _Nothing recorded yet._
 | M.WEB-T30 | 2026-11-27 | feature | open | All four sites ship from one Components tag (portfolio reset, M.EXPT-T48) | — |
 | M.WEB-T31 | 2026-11-27 | feature | open | Every site redeployed and checked live | — |
 | M.WEB-T32 | 2026-11-27 | chore | open | After M.WEB-T4 and M.WEB-T13, rebuild all four sites against one MindAttic.Components tag, deploy them, and verify mindattic.com, ryandebraal.com, mindatticcares.com and mindattic.com/hyperspace load with their fonts, backdrop and widgets | — |
+| M.WEB-T33 | 2026-11-27 | feature | wont-do | MS-80 check #1 (exists) fails: mindattic.com live | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| M.WEB-T34 | 2026-11-27 | feature | wont-do | MS-80 check #2 (exists) fails: ryandebraal.com live | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| M.WEB-T35 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 1dad4f2 |
+| M.WEB-T36 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| M.WEB-T37 | 2026-11-30 | feature | closed | The four static MindAttic sites, each one hand-authored index.htm with no build step | built: mindattic.com, ryandebraal.com, mindatticcares.com, Hyperspace index.htm |
+| M.WEB-T38 | 2026-11-30 | feature | closed | The wordmark, motto and three link buttons over the Cyberspace backdrop | built: mindattic.com/index.htm, mindattic.com/docs/BIBLE.md |
+| M.WEB-T39 | 2026-11-30 | feature | closed | The MindAttic wordmark, motto and Resume, GitHub and MindAttic Cares buttons sit centred over a tap-to-play Cyberspace backdrop, dark palette only | built: mindattic.com/index.htm (fc46d6c) |
+| M.WEB-T40 | 2026-11-30 | feature | closed | Old /<slug>.htm project URLs 301-redirect to each repo on GitHub; the site has no per-project pages | built: .htaccess, mindattic.com BIBLE 4.4 |
+| M.WEB-T41 | 2026-11-30 | feature | closed | mindattic.com/idiotproof carries the IdiotProof legal pages and dataset | built: mindattic.com/idiotproof/ |
+| M.WEB-T42 | 2026-11-30 | feature | closed | An interactive, themeable resume that is its own work sample | built: ryandebraal.com/index.htm, ryandebraal.com/docs/BIBLE.md |
+| M.WEB-T43 | 2026-11-30 | feature | closed | A reader switches between 16 themes that restyle the page through CSS variables, with bespoke canvas effects; themes can auto-rotate and pause | built: RDC-US-B1, RDC-US-B2; ryandebraal.com/index.htm (f3c4577, 11e4c53) |
+| M.WEB-T44 | 2026-11-30 | feature | closed | Classic, pitch and complete profiles render the same resume data object D | built: RDC-US-C1, RDC-LAW-5 |
+| M.WEB-T45 | 2026-11-30 | feature | closed | Hovering a technology shows its detail, and a reader can mark and keep their familiarity with a skill | built: RDC-US-C2, RDC-US-C3 |
+| M.WEB-T46 | 2026-11-30 | feature | closed | Theme, profile, font and skill tags are kept for a returning reader | built: RDC-US-D1 |
+| M.WEB-T47 | 2026-11-30 | feature | closed | The resume exports as Markdown, HTML and PDF from the same data, honouring the chosen profile | built: RDC-US-D2, 11e4c53 (PDF holds rotation) |
+| M.WEB-T48 | 2026-11-30 | feature | closed | MindAttic Cares publishes its charity event playbooks in full for any charity to reuse | built: mindatticcares.com/index.htm, docs/BIBLE.md |
+| M.WEB-T49 | 2026-11-30 | feature | closed | Home, Child's Play and Y2K pages open from the URL hash, including any playbook anchor | built: mindatticcares.com/index.htm, MAC-LAW-4 |
+| M.WEB-T50 | 2026-11-30 | feature | closed | The Y2K: End of the World Party playbook publishes all 19 sections (timeline to post-event) with a contents list and deep links | built: MAC-US-A2, MAC-US-B2 |
+| M.WEB-T51 | 2026-11-30 | feature | closed | A sibling charity can copy the single index.htm and edit it in any text editor | built: MAC-US-B1, MAC-US-C2 |
+| M.WEB-T52 | 2026-11-30 | feature | closed | The Child's Play video loads from youtube-nocookie only after the visitor clicks its poster | built: mindatticcares.com/index.htm (lite-YT), MAC-LAW-1 |
+| M.WEB-T53 | 2026-11-30 | feature | closed | A field guide to five-dimensional objects at mindattic.com/hyperspace | built: Hyperspace/index.htm (6f65547) |
+| M.WEB-T54 | 2026-11-30 | feature | closed | A reader explores hypercubes and a 3D gallery of 159 exhibits with the Hyperspace Reader | built: Hyperspace/index.htm, MindAttic.Components web/components/Hyperspace |
+| M.WEB-T55 | 2026-11-30 | feature | closed | The sites load shared assets from one pinned Components tag, deploy together and can be recorded | built: fd8e6a6, fc46d6c, 6f65547, 8987671, c9def19 |
+| M.WEB-T56 | 2026-11-30 | feature | closed | Fonts, logos, effects and widgets come from MindAttic.Components on jsDelivr at one immutable tag | built: fd8e6a6, fc46d6c, 6f65547, 8987671 (Web.Shared retired) |
+| M.WEB-T57 | 2026-11-30 | feature | closed | Every site loads its heavy assets from cdn.jsdelivr.net at the same MindAttic.Components tag and splices small components between marker comments; no other host is used | built: fd8e6a6, fc46d6c, 6f65547, 0984af8 |
+| M.WEB-T58 | 2026-11-30 | feature | closed | MindAttic.Deploy deploys all four sites with the package tag; capture.ps1 records a site in MindAttic.Browser | built: MindAttic.Deploy mindattic-web group, capture.ps1 (c9def19, 258fcca) |
+| M.WEB-T59 | 2026-11-30 | feature | closed | Deploying any site tags MindAttic.Components, pins and stamps every page, checks the CDN byte for byte and uploads all four sites by FTPS | built: MindAttic.Deploy linked group mindattic-web, 77e2576 |
+| M.WEB-T60 | 2026-11-30 | feature | closed | capture.ps1 opens a site in MindAttic.Browser at https://<site>.local/ and films or screenshots it into R:\MindAttic\Media\Capture\<site> | built: c9def19, 258fcca (M.WEB-T26) |
+| M.WEB-T61 | 2026-11-30 | feature | open | Each site's documented behaviour is proven by an automated check, so its stories stop being verified-by-hand (RDC RFC 0001, MAC-US-D1/D2, MAC-US-D3) | — |
+| M.WEB-T62 | 2026-11-30 | feature | open | The MindAttic.Components Playwright suite covers ryandebraal.com's themes, profiles, exports and host allow-list (RFC 0001 option 3) | — |
+| M.WEB-T63 | 2026-11-30 | feature | open | As the maintainer, I want the Components Playwright suite to mount all 16 themes and all 3 profiles of ryandebraal.com, so that a broken theme or profile fails a test | — |
+| M.WEB-T64 | 2026-11-30 | feature | open | As the maintainer, I want the suite to assert that Markdown, HTML and PDF exports are non-empty and follow the chosen profile, so that export regressions are caught | — |
+| M.WEB-T65 | 2026-11-30 | feature | open | As the maintainer, I want the suite to assert that no request leaves the RDC-LAW-3 allow-list while themes, profiles and exports are exercised, so that the no-tracking promise is proven | — |
+| M.WEB-T66 | 2026-11-30 | feature | open | Every site's links and anchors resolve and its HTML validates | — |
+| M.WEB-T67 | 2026-11-30 | feature | open | As the maintainer, I want an automated check that every mindatticcares.com contents link and deep anchor resolves, so that the navigation stories are proven (MAC-US-D1) | — |
+| M.WEB-T68 | 2026-11-30 | feature | open | As the maintainer, I want every site's index.htm checked for HTML validity, basic accessibility and dead links, so that a bad edit is caught before deploy (MAC-US-D2, mindattic.com MAC-US-D3) | — |
+| M.WEB-T69 | 2026-11-30 | feature | open | Docs and user stories current, all four sites redeployed from one tag, owner sign-off | — |
+| M.WEB-T70 | 2026-11-30 | feature | open | As the owner, I want every site's user stories marked proven by the new checks, the docs current and all four sites redeployed and signed off, so that MindAttic.Web is finished | — |
