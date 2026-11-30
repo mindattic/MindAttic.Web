@@ -11,6 +11,8 @@ status: living
 > BIBLE (`<site>/docs/BIBLE.md`) for its laws and detail.
 
 ## 1. Product definition
+In `docs/ECOSYSTEM.md` this is a **product**: the four hand-authored MindAttic sites (mindattic.com, mindatticcares.com, ryandebraal.com and the playbook), built on the shared web components.
+
 MindAttic.Web is the family of four hand-authored static MindAttic sites: mindattic.com (the front door),
 ryandebraal.com (an interactive, themeable resume), mindatticcares.com (MindAttic Cares' public event playbooks) and
 Hyperspace (a field guide to five-dimensional objects at mindattic.com/hyperspace). Each is one `index.htm` with no
@@ -227,6 +229,8 @@ Each site's documented behaviour is proven by an automated check (RDC RFC 0001, 
 - **Secrets:** FTP credentials live only in `MindAttic.Deploy/secrets/`, never in this repo.
 
 ## 6. Interfaces and dependencies
+**Platform it relies on (docs/ECOSYSTEM.md):** MindAttic.Components (shared web widgets), MindAttic.Deploy (site shipping), MindAttic.Agency, MindAttic.Tickets.
+
 - **Uses:** MindAttic.Components `web/` (assets, widgets, `build-sites.mjs`, the Playwright suite), MindAttic.Deploy
   (linked deploy), MindAttic.Browser (`capture.ps1`).
 - **Used by:** IdiotProof (legal pages under mindattic.com/idiotproof); every MindAttic repo's links to mindattic.com.
@@ -241,3 +245,4 @@ Each site's documented behaviour is proven by an automated check (RDC RFC 0001, 
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the overview, the four site bibles and RFCs, the RELEASE charter, the code, commit log and ticket history; built work filed as epics E1–E2; MS-161 added from the sites' planned stories (RDC RFC 0001, MAC-US-D1/D2/D3). mindatticcares.com's multi-event layout (its RFC 0001 option 2) is not scheduled: no second event exists; it joins the spec when the owner commits one | MAT-T398 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 1 renamed, 0 buckets, 5 requires added, 0 platform re-points | MAT-T466 |

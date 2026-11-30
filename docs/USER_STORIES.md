@@ -50,7 +50,7 @@ _Nothing recorded yet._
 | M.WEB-T27 | 2026-11-27 | feature | open | ryandebraal.com drops its hand-written tooltip code for the shared Components widgets (portfolio reset, M.EXPT-T48) | — |
 | M.WEB-T28 | 2026-11-27 | feature | open | Toolbar buttons use the Components Tooltip | — |
 | M.WEB-T29 | 2026-11-27 | feature | open | Skill tags use the Components Tag tip script | — |
-| M.WEB-T30 | 2026-11-27 | feature | open | All four sites ship from one Components tag (portfolio reset, M.EXPT-T48) | — |
+| M.WEB-T30 | 2026-11-27 | feature | open | All four sites run on the shared widgets and are deployed and verified live | — |
 | M.WEB-T31 | 2026-11-27 | feature | open | Every site redeployed and checked live | — |
 | M.WEB-T32 | 2026-11-27 | chore | open | After M.WEB-T4 and M.WEB-T13, rebuild all four sites against one MindAttic.Components tag, deploy them, and verify mindattic.com, ryandebraal.com, mindatticcares.com and mindattic.com/hyperspace load with their fonts, backdrop and widgets | — |
 | M.WEB-T33 | 2026-11-27 | feature | wont-do | MS-80 check #1 (exists) fails: mindattic.com live | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
