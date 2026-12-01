@@ -245,4 +245,4 @@ Each site's documented behaviour is proven by an automated check (RDC RFC 0001, 
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the overview, the four site bibles and RFCs, the RELEASE charter, the code, commit log and ticket history; built work filed as epics E1–E2; MS-161 added from the sites' planned stories (RDC RFC 0001, MAC-US-D1/D2/D3). mindatticcares.com's multi-event layout (its RFC 0001 option 2) is not scheduled: no second event exists; it joins the spec when the owner commits one | MAT-T398 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 1 renamed, 0 buckets, 5 requires added, 0 platform re-points | MAT-T466 |
+| 2026-11-30 | MAT-T462 single-source pass: 1 renamed, 0 buckets, 5 requires added, 0 platform re-points | MAT-T466 |
