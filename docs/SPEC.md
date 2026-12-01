@@ -154,6 +154,13 @@ The four static sites, each one hand-authored `index.htm`.
   - Given `.\capture.ps1 Hyperspace -capture screen 5`, when it runs, then PNGs land in
     `R:\MindAttic\Media\Capture\Hyperspace`.
   Evidence: c9def19, 258fcca (M.WEB-T26).
+- **S2.2.3 Hands-free demo tour** — M.WEB-T71 — built. Each site tours itself with `?demo=1` or while Capture films.
+  Evidence: 923e4e8.
+#### F2.3 Site agent tooling — M.WEB-T72 — built (the sites' own agent files from their import; all debt)
+- **Debt (build-up comb, MAT-T484)**: M.WEB-T74 (shared hook and statusline serve the sites), T75 (.prose command
+  stubs), T76 (untrack local settings, fix launch), T77 (site skills and commands), T78 (one Codex tooling; requires
+  T74; needs an owner script, R35), T79 (retire README.htm); T73 (Hyperspace on the shared demo gate, under F1.4); fix
+  T80 (one project code per site, under F1.3).
 
 ### E3. ryandebraal.com shared widgets — M.WEB-T27 — MS-80
 ryandebraal.com drops its hand-written tooltip code for the shared Components widgets.
@@ -170,6 +177,7 @@ ryandebraal.com drops its hand-written tooltip code for the shared Components wi
   Acceptance:
   - Given a skill tag near the top edge, when I hover it, then `MindAtticTag` flips and clamps the tip and the
     familiarity bar still animates.
+- **Membrane** — M.WEB-T81: both widgets from one Components tag on one page; the deploy M.WEB-T32 requires it.
 
 ### E4. Release — M.WEB-T30 — MS-80
 The polish-and-release epic for MS-80: all four sites ship from one Components tag.
@@ -200,6 +208,8 @@ Each site's documented behaviour is proven by an automated check (RDC RFC 0001, 
   exports run, so that the no-tracking promise is proven.
   Acceptance:
   - Given a full exercise of the page, when requests are recorded, then every host is on the allow-list.
+- **Membrane** — M.WEB-T83: one suite run covers themes, profiles, exports and the allow-list. The suite lives in
+  MindAttic.Components (`web/tests/package`), so these leaves edit another repo (R41; noted on M.WEB-T62).
 
 #### F5.2 Navigation and markup checks — M.WEB-T66 — MS-161
 - **S5.2.1 Playbook link and anchor checker** — M.WEB-T67 — MS-161
@@ -212,6 +222,7 @@ Each site's documented behaviour is proven by an automated check (RDC RFC 0001, 
   that a bad edit is caught before deploy (MAC-US-D2, mindattic.com MAC-US-D3).
   Acceptance:
   - Given the four pages, when the check runs, then it reports zero errors.
+- **Membrane** — M.WEB-T84: one page list, one check per site.
 
 #### F5.3 Polish and release — M.WEB-T69 — MS-161
 - **S5.3.1 Stories graduate and sites ship** — M.WEB-T70 — MS-161
@@ -219,6 +230,8 @@ Each site's documented behaviour is proven by an automated check (RDC RFC 0001, 
   redeployed and signed off, so that MindAttic.Web is finished.
   Acceptance:
   - Given green checks, when the sites redeploy from one tag, then the owner signs off all four live.
+- **Membrane of E5** — M.WEB-T82: the suite and the checks in one pass over all four sites; the sign-off M.WEB-T70
+  requires it (R51).
 
 ## 5. Non-functional requirements
 - **No build step:** the file you edit is the file you deploy.
@@ -246,3 +259,4 @@ Each site's documented behaviour is proven by an automated check (RDC RFC 0001, 
 |---|---|---|
 | 2026-11-30 | Specification written from the overview, the four site bibles and RFCs, the RELEASE charter, the code, commit log and ticket history; built work filed as epics E1–E2; MS-161 added from the sites' planned stories (RDC RFC 0001, MAC-US-D1/D2/D3). mindatticcares.com's multi-event layout (its RFC 0001 option 2) is not scheduled: no second event exists; it joins the spec when the owner commits one | MAT-T398 |
 | 2026-11-30 | MAT-T462 single-source pass: 1 renamed, 0 buckets, 5 requires added, 0 platform re-points | MAT-T466 |
+| 2026-12-01 | Build-up plan phase: comb 8 of 27 to 27 of 27 by reading; built M.WEB-T71, feature T72; debt T73 to T79; fix T80; membranes T81 to T84 | MAT-T484 |
