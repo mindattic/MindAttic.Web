@@ -249,6 +249,234 @@
 .ma-tag:hover .ma-tag__tip{display:block;}
 </style>
 <!-- END MINDATTIC.COMPONENTS:TAG -->
+<!-- BEGIN MINDATTIC.COMPONENTS:TOOLTIP -->
+<style id="mindattic-components-tooltip-css">
+/* MindAttic.Components — Tooltip
+ * A standalone, dependency-free tooltip. One floating element is reused for
+ * every trigger; triggers opt in with the `data-tooltip` attribute. All visual
+ * tokens are CSS variables, so a host theme can restyle without touching JS.
+ *
+ * Everything here is namespaced under `.ma-tooltip*` so it can never bleed into
+ * a host's own styles (the whole point of rolling our own).
+ */
+
+:root {
+  --ma-tooltip-bg:      #161b22;
+  --ma-tooltip-fg:      #e6edf3;
+  --ma-tooltip-border:  #dc3545;
+  --ma-tooltip-radius:  7px;
+  --ma-tooltip-shadow:  0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --ma-tooltip-maxw:    280px;
+  --ma-tooltip-font:    'Outfit', system-ui, -apple-system, sans-serif;
+  --ma-tooltip-fontsz:  0.82rem;
+  --ma-tooltip-gap:     10px; /* set by JS; kept here for reference */
+}
+
+.ma-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2147483000; /* above app chrome + overlays */
+  max-width: var(--ma-tooltip-maxw);
+  padding: 7px 11px;
+  background: var(--ma-tooltip-bg);
+  color: var(--ma-tooltip-fg);
+  border: 1px solid var(--ma-tooltip-border);
+  border-radius: var(--ma-tooltip-radius);
+  box-shadow: var(--ma-tooltip-shadow);
+  font-family: var(--ma-tooltip-font);
+  font-size: var(--ma-tooltip-fontsz);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  white-space: normal;
+  word-break: break-word;
+  pointer-events: none; /* never steals hover from the trigger */
+  opacity: 0;
+  transform: translateY(2px) scale(0.98);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.ma-tooltip.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.ma-tooltip__body {
+  display: block;
+}
+
+.ma-tooltip__arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--ma-tooltip-bg);
+  border: 1px solid var(--ma-tooltip-border);
+  transform: rotate(45deg);
+}
+
+/* Arrow sits on the edge facing the trigger; its cross-axis offset is set in JS
+   so it always points at the trigger's center, even when the box is clamped. */
+.ma-tooltip[data-pos="top"]    .ma-tooltip__arrow { bottom: -5px; border-top: 0;    border-left: 0;   }
+.ma-tooltip[data-pos="bottom"] .ma-tooltip__arrow { top: -5px;    border-bottom: 0; border-right: 0;  }
+.ma-tooltip[data-pos="left"]   .ma-tooltip__arrow { right: -5px;  border-bottom: 0; border-left: 0;   }
+.ma-tooltip[data-pos="right"]  .ma-tooltip__arrow { left: -5px;   border-top: 0;    border-right: 0;  }
+
+/* Layout-neutral host emitted by the Blazor wrapper (see Tooltip.razor). */
+.ma-tooltip-host {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-tooltip {
+    transition: none;
+    transform: none;
+  }
+}
+</style>
+<script id="mindattic-components-tooltip-js">
+/* MindAttic.Components — Tooltip
+ *
+ * A standalone, dependency-free, accessible tooltip. Zero per-element wiring:
+ * any element with a `data-tooltip="..."` attribute (added at any time, even
+ * after async render) gets a tooltip on hover AND keyboard focus.
+ *
+ * Attributes on the trigger:
+ *   data-tooltip       (required)  the text to show
+ *   data-tooltip-pos   (optional)  preferred side: top | bottom | left | right
+ *                                  (default "top"; auto-flips to stay on screen)
+ *   data-tooltip-delay (optional)  show delay in ms (default 0)
+ *   data-tooltip-html  (optional)  if present, value of data-tooltip is treated
+ *                                  as trusted HTML instead of plain text
+ *
+ * One floating node is created and reused. Self-contained: include the CSS +
+ * this script (defer) and you're done. Safe to load more than once.
+ */
+(function () {
+  'use strict';
+  if (window.__maTooltip) return;
+  window.__maTooltip = true;
+
+  var SEL = '[data-tooltip]';
+  var GAP = 10;        // distance from trigger
+  var EDGE = 6;        // min distance from viewport edge
+  var tip, arrow, body, current, timer;
+
+  function build() {
+    if (tip) return;
+    tip = document.createElement('div');
+    tip.className = 'ma-tooltip';
+    tip.id = 'ma-tooltip';
+    tip.setAttribute('role', 'tooltip');
+    arrow = document.createElement('span');
+    arrow.className = 'ma-tooltip__arrow';
+    body = document.createElement('span');
+    body.className = 'ma-tooltip__body';
+    tip.appendChild(arrow);
+    tip.appendChild(body);
+    document.body.appendChild(tip);
+  }
+
+  function place(target) {
+    var pref = (target.getAttribute('data-tooltip-pos') || 'top').toLowerCase();
+    var r = target.getBoundingClientRect();
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var vw = document.documentElement.clientWidth;
+    var vh = document.documentElement.clientHeight;
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height / 2;
+
+    var fits = {
+      top:    r.top - h - GAP >= 0,
+      bottom: r.bottom + h + GAP <= vh,
+      left:   r.left - w - GAP >= 0,
+      right:  r.right + w + GAP <= vw
+    };
+    var order = [pref, 'top', 'bottom', 'right', 'left'];
+    var pos = pref;
+    for (var i = 0; i < order.length; i++) {
+      if (fits[order[i]]) { pos = order[i]; break; }
+    }
+
+    var x, y;
+    if (pos === 'top')    { x = cx - w / 2;   y = r.top - h - GAP; }
+    else if (pos === 'bottom') { x = cx - w / 2; y = r.bottom + GAP; }
+    else if (pos === 'left')   { x = r.left - w - GAP; y = cy - h / 2; }
+    else                  { x = r.right + GAP; y = cy - h / 2; } // right
+
+    // Clamp into the viewport.
+    x = Math.max(EDGE, Math.min(x, vw - w - EDGE));
+    y = Math.max(EDGE, Math.min(y, vh - h - EDGE));
+
+    tip.setAttribute('data-pos', pos);
+    tip.style.left = (x + window.scrollX) + 'px';
+    tip.style.top = (y + window.scrollY) + 'px';
+
+    // Point the arrow at the trigger's center, clamped to the box.
+    arrow.style.left = arrow.style.top = '';
+    if (pos === 'top' || pos === 'bottom') {
+      arrow.style.left = Math.max(8, Math.min(cx - x, w - 8)) - 4 + 'px';
+    } else {
+      arrow.style.top = Math.max(8, Math.min(cy - y, h - 8)) - 4 + 'px';
+    }
+  }
+
+  function show(target) {
+    var txt = target.getAttribute('data-tooltip');
+    if (!txt) return;
+    build();
+    if (target.hasAttribute('data-tooltip-html')) body.innerHTML = txt;
+    else body.textContent = txt;
+    current = target;
+    target.setAttribute('aria-describedby', 'ma-tooltip');
+    // Make measurable before placing.
+    tip.style.visibility = 'hidden';
+    tip.classList.add('is-visible');
+    place(target);
+    tip.style.visibility = '';
+  }
+
+  function hide() {
+    clearTimeout(timer);
+    if (!tip) return;
+    tip.classList.remove('is-visible');
+    if (current) { current.removeAttribute('aria-describedby'); current = null; }
+  }
+
+  function trigger(node) {
+    return node && node.closest ? node.closest(SEL) : null;
+  }
+
+  function onOver(e) {
+    var t = trigger(e.target);
+    if (!t || t === current) return;
+    clearTimeout(timer);
+    var delay = parseInt(t.getAttribute('data-tooltip-delay') || '0', 10) || 0;
+    if (delay > 0) timer = setTimeout(function () { show(t); }, delay);
+    else show(t);
+  }
+
+  function onOut(e) {
+    var t = trigger(e.target);
+    if (!t) return;
+    // Ignore moves that stay within the same trigger.
+    if (e.relatedTarget && t.contains(e.relatedTarget)) return;
+    hide();
+  }
+
+  function onKey(e) { if (e.key === 'Escape') hide(); }
+  function onScrollResize() { if (current) place(current); }
+
+  document.addEventListener('mouseover', onOver, true);
+  document.addEventListener('mouseout', onOut, true);
+  document.addEventListener('focusin', onOver, true);
+  document.addEventListener('focusout', onOut, true);
+  document.addEventListener('keydown', onKey, true);
+  window.addEventListener('scroll', onScrollResize, true);
+  window.addEventListener('resize', onScrollResize);
+})();
+</script>
+<!-- END MINDATTIC.COMPONENTS:TOOLTIP -->
 <!-- BEGIN MINDATTIC.COMPONENTS:PROGRESSBAR -->
 <style id="mindattic-components-progress-bar-css">
 /* MindAttic.Components - ProgressBar/progress-bar.css
@@ -622,6 +850,7 @@ body{font-family:var(--font-resume);background:var(--bg2);color:var(--text);min-
 #fx-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
 
 /* ── TOOLBAR ── */
+:root{--ma-tooltip-bg:var(--bg);--ma-tooltip-fg:var(--text);--ma-tooltip-border:var(--accent);--ma-tooltip-font:inherit;}
 #toolbar-identity{display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin-right:auto;}
 #toolbar-identity img{transition:box-shadow 0.2s;}
 #toolbar-name{font-size:14px;font-weight:500;color:var(--text);white-space:nowrap;transition:color 0.2s,text-shadow 0.2s;}
@@ -887,18 +1116,18 @@ body{font-family:var(--font-resume);background:var(--bg2);color:var(--text);min-
 ╚═══════════════════════════════════════════════════════════════════════════════╝
 -->
 <div id="toolbar" class="ma-toolbar" role="toolbar" aria-label="Resume controls">
-  <img src="https://cdn.jsdelivr.net/gh/mindattic/MindAttic.Components@V4/web/assets/ryandebraal.com/images/ryan-avatar.png" width="28" height="28" decoding="async" alt="Ryan DeBraal — open profile photo" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAvatarLightbox();}" onclick="openAvatarLightbox()" class="ma-avatar" style="cursor:pointer;" title="View photo">
+  <img src="https://cdn.jsdelivr.net/gh/mindattic/MindAttic.Components@V4/web/assets/ryandebraal.com/images/ryan-avatar.png" width="28" height="28" decoding="async" alt="Ryan DeBraal — open profile photo" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAvatarLightbox();}" onclick="openAvatarLightbox()" class="ma-avatar" style="cursor:pointer;" data-tooltip="View photo" data-tooltip-pos="bottom">
   <span id="toolbar-name">Ryan DeBraal</span>
   <div id="transport" role="group" aria-label="Theme station">
     <div id="station" aria-live="polite"><div id="station-lines"><div class="st-line" id="station-now"><span class="st-label">Playing:</span><span class="st-icon" id="station-now-icon"></span><span class="st-name" id="station-now-name"></span></div><div class="st-line" id="station-next"><span class="st-label">Up Next:</span><span class="st-icon" id="station-next-icon"></span><span class="st-name" id="station-next-name"></span></div></div></div>
-    <button class="ma-icon-btn tp-btn" onclick="stepTheme(-1)" title="Previous theme" aria-label="Previous theme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM14 3v10L6 8z"/></svg></button>
-    <button id="theme-rotate-btn" onclick="toggleThemeRotation()" title="Auto-rotate themes" aria-label="Toggle automatic theme rotation" aria-pressed="true" class="ma-icon-btn ma-icon-btn--fixed" onmouseover="this.dataset.hover='1';if(themeRotationPaused)this.style.borderColor='var(--accent)'" onmouseout="this.dataset.hover='';if(themeRotationPaused)this.style.borderColor='var(--border)'">
+    <button class="ma-icon-btn tp-btn" onclick="stepTheme(-1)" data-tooltip="Previous theme" data-tooltip-pos="bottom" aria-label="Previous theme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM14 3v10L6 8z"/></svg></button>
+    <button id="theme-rotate-btn" onclick="toggleThemeRotation()" data-tooltip="Auto-rotate themes" data-tooltip-pos="bottom" aria-label="Toggle automatic theme rotation" aria-pressed="true" class="ma-icon-btn ma-icon-btn--fixed" onmouseover="this.dataset.hover='1';if(themeRotationPaused)this.style.borderColor='var(--accent)'" onmouseout="this.dataset.hover='';if(themeRotationPaused)this.style.borderColor='var(--border)'">
       <span id="rotate-icon" aria-hidden="true" style="font-size:12px;z-index:1;pointer-events:none;color:var(--text);position:absolute;top:50%;left:50%;transform:translate(-55%,-48%);">&#10074;&#10074;</span>
     </button>
-    <button class="ma-icon-btn tp-btn" onclick="stepTheme(1)" title="Next theme" aria-label="Next theme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM2 3v10l8-5z"/></svg></button>
-    <button onclick="randomTheme()" id="random-theme-btn" title="Random theme" aria-label="Apply a random theme" class="ma-icon-btn ma-icon-btn--fixed"><span class="dice-face">🎲</span></button>
+    <button class="ma-icon-btn tp-btn" onclick="stepTheme(1)" data-tooltip="Next theme" data-tooltip-pos="bottom" aria-label="Next theme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM2 3v10l8-5z"/></svg></button>
+    <button onclick="randomTheme()" id="random-theme-btn" data-tooltip="Random theme" data-tooltip-pos="bottom" aria-label="Apply a random theme" class="ma-icon-btn ma-icon-btn--fixed"><span class="dice-face">🎲</span></button>
     <div id="theme-swatch-wrap" style="position:relative;display:inline-flex;align-items:flex-end;flex-shrink:0;">
-      <button id="theme-swatch" onclick="toggleThemeMenu(event)" title="Choose theme" aria-label="Choose theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-swatch-menu" class="ma-icon-btn ma-icon-btn--fixed" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"></button>
+      <button id="theme-swatch" onclick="toggleThemeMenu(event)" data-tooltip="Choose theme" data-tooltip-pos="bottom" aria-label="Choose theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-swatch-menu" class="ma-icon-btn ma-icon-btn--fixed" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"></button>
       <span id="theme-swatch-caret" aria-hidden="true" onclick="toggleThemeMenu(event)" onmouseover="document.getElementById('theme-swatch').style.borderColor='var(--accent)'" onmouseout="document.getElementById('theme-swatch').style.borderColor='var(--border)'"></span>
       <div id="theme-swatch-menu" class="ma-menu" role="menu" aria-label="Theme picker" style="display:none;">
         <div class="ma-menu__group ts-group" role="presentation">Moods</div>
@@ -944,7 +1173,7 @@ body{font-family:var(--font-resume);background:var(--bg2);color:var(--text);min-
   </select>
 
   <div style="position:relative;display:inline-block;" id="more-wrap">
-    <button onclick="toggleMoreMenu()" id="more-btn" title="More options" aria-label="More options" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu" class="ma-icon-btn ma-icon-btn--fixed"><span aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-48%,-75%);">…</span></button>
+    <button onclick="toggleMoreMenu()" id="more-btn" data-tooltip="More options" data-tooltip-pos="bottom" aria-label="More options" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu" class="ma-icon-btn ma-icon-btn--fixed"><span aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-48%,-75%);">…</span></button>
     <div id="more-menu" class="ma-menu" role="menu" aria-label="Application options" style="display:none;">
       <div class="tb-mobile-only" style="display:none;flex-direction:column;gap:8px;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:10px;">
         <div style="display:flex;align-items:center;gap:8px;width:100%;">
