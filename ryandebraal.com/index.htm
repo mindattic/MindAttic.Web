@@ -2249,7 +2249,9 @@ function famLevel(pct) {
   if (pct <= 90) return 'Expert';
   return 'Mastery';
 }
-// buildTooltip: pure template — receives skill data, returns HTML string
+// buildTooltip: pure template — receives a skill key, returns the tip's inner
+// HTML. MindAtticTag.init (see MINDATTIC.COMPONENTS:TAG) wraps this in its own
+// <span class="ma-tag__tip ...">; this function supplies only the content.
 function buildTooltip(key) {
   const s = SKILLS[key];
   if (!s) return '';
@@ -2259,16 +2261,14 @@ function buildTooltip(key) {
   const implBlock = s.impl
     ? `<span class="tip-label">Experience</span><span class="tip-ryan">${s.impl}</span>`
     : '';
-  return `<span class="ma-tag__tip tag-tooltip">`
-    + `<span class="tip-label">Overview</span><span class="tip-desc">${s.desc}</span>`
-    + implBlock
-    // Familiarity bar disabled — needs revisit/reassessment.
-    // + `<span class="tip-bar">`
-    // +   `<span class="tip-bar-header"><span>Familiarity</span>`
-    // +   `<span class="tip-bar-level" onclick="cycleTagLevel(this,'${safeKey}')">${level}</span></span>`
-    // +   `<span class="tip-bar-track"><span class="tip-bar-fill" style="width:${pct}%"></span></span>`
-    // + `</span>`
-    + `</span>`;
+  return `<span class="tip-label">Overview</span><span class="tip-desc">${s.desc}</span>`
+    + implBlock;
+  // Familiarity bar disabled — needs revisit/reassessment.
+  // + `<span class="tip-bar">`
+  // +   `<span class="tip-bar-header"><span>Familiarity</span>`
+  // +   `<span class="tip-bar-level" onclick="cycleTagLevel(this,'${safeKey}')">${level}</span></span>`
+  // +   `<span class="tip-bar-track"><span class="tip-bar-fill" style="width:${pct}%"></span></span>`
+  // + `</span>`
 }
 // cycleTagLevel: click-to-cycle the familiarity rating on any skill tag.
 // Advances fam by +10%, wraps 100% → 10% (back to "Exposed").
@@ -7131,103 +7131,63 @@ function init() {
   }
 
   // ── TOOLTIP SYSTEM ────────────────────────────────────────────────────────
-  // Event delegation on document — one listener handles all tags, present and
-  // future (render() wipes and rewrites the DOM on profile switch).
-  //
-  // On first hover over a .tag[data-skill]:
-  //   1. Build the tooltip HTML from SKILLS data (lazy — not on page load).
-  //   2. Insert it into the tag element.
-  //   3. Position it: default is centered above. Three edge cases handled:
-  //
-  //      Vertical: if the tag is too close to the top, flip the tooltip below
-  //        (.tt-below class) rather than clipping off-screen.
-  //
-  //      Horizontal: CSS default (left:50%, translateX(-50%)) centers on the
-  //        tag perfectly. Only override when that would bleed past the viewport
-  //        edge. When clamping, the arrow (--tt-arrow-x CSS var) still points
-  //        at the tag's center, not the tooltip's center.
-  //
-  // On subsequent hovers, the tooltip already exists — skip to positioning.
-  // The familiarity bar animates separately (see lerp below).
-  document.addEventListener('mouseenter', function(e) {
-    if (!e.target || !e.target.closest) return;
-    const tagEl = e.target.closest('.tag');
-    if (!tagEl) return;
-    // Lazy inject tooltip on first hover
-    if (!tagEl.querySelector('.tag-tooltip')) {
-      const key = tagEl.dataset.skill;
-      if (key && SKILLS[key]) tagEl.insertAdjacentHTML('beforeend', buildTooltip(key));
-    }
-    const tt = tagEl.querySelector('.tag-tooltip');
-    if (!tt) return;
-    const TT_W = 280, TT_H = 170, MARGIN = 10;
-    const r = tagEl.getBoundingClientRect();
-    const vw = window.innerWidth;
-    // Reset to CSS defaults (centered above, arrow at 50%)
-    tt.classList.remove('ma-tag__tip--below');
-    tt.style.left = ''; tt.style.transform = '';
-    tt.style.removeProperty('--tt-arrow-x');
-    // Vertical: above by default, flip below only if not enough room above
-    if (r.top < TT_H + MARGIN) tt.classList.add('ma-tag__tip--below');
-    // Horizontal: default CSS (left:50% + translateX(-50%)) centers on tag perfectly.
-    // Only override when centered tooltip would overflow the viewport edge.
-    const tagCx = r.left + r.width / 2;
-    const idealLeft = tagCx - TT_W / 2;
-    const needsClamp = idealLeft < MARGIN || idealLeft + TT_W > vw - MARGIN;
-    if (needsClamp) {
-      const clampedLeft = Math.max(MARGIN, Math.min(idealLeft, vw - MARGIN - TT_W));
-      const parentLeft = (tagEl.offsetParent ? tagEl.offsetParent.getBoundingClientRect().left : 0);
-      tt.style.left = (clampedLeft - parentLeft) + 'px';
-      tt.style.transform = 'none';
-      // Arrow stays pointing at tag center regardless of tooltip shift
-      tt.style.setProperty('--tt-arrow-x', (tagCx - clampedLeft) + 'px');
-    }
-    // ── FAMILIARITY BAR LERP ──────────────────────────────────────────────
-    // Velocity-based animation: starts fast, decelerates as it nears the target.
-    //   vel *= pow(1 - decay, dt)   — exponential decay, frame-rate independent
-    //   cur += vel * dt             — integrate velocity into position
-    //
-    // The bar "surges then settles" rather than advancing at constant speed.
-    // At 80% (default), it reads as confident and earned. At 40%, it feels
-    // appropriately cautious. The physics matches the intent.
-    //
-    // `_barRaf` on the tag element cancels any in-progress animation if the
-    // user hovers out and back in before the previous run completes.
-    // Lerp-based bar fill: starts fast (big gap), decelerates to a smooth stop
-    const fill = tt.querySelector('.tip-bar-fill');
-    const levelEl = tt.querySelector('.tip-bar-level');
-    if (fill && levelEl) {
-      if (tagEl._barRaf) { cancelAnimationFrame(tagEl._barRaf); tagEl._barRaf = null; }
-      const targetPct = parseFloat(fill.dataset.target || fill.style.width) || 80;
-      fill.dataset.target = targetPct; // persist across re-hovers
-      // Start speed: initial pct/frame jump. Decay: how fast it decelerates (0–1, higher = faster stop)
-      const startSpeed = AppSettings.skill_fill_start_speed || 8;
-      const decay = AppSettings.skill_fill_decay || 0.06;
-      const pctSpan = levelEl.querySelector('.tip-bar-pct');
-      let cur = 0;
-      let vel = startSpeed; // current velocity in pct per frame
-      fill.style.width = '0%';
-      let lastTime = performance.now();
-      function frame(now) {
-        const dt60 = (now - lastTime) / (1000 / 60);
-        lastTime = now;
-        // Apply velocity then decay it
-        vel *= Math.pow(1 - decay, dt60);
-        cur += vel * dt60;
-        if (cur > targetPct) { cur = targetPct; vel = 0; }
-        const done = Math.abs(targetPct - cur) < 0.05 || (vel < 0.01 && cur < targetPct);
-        if (done) cur = targetPct;
-        fill.style.width = cur + '%';
-        const rounded = Math.round(cur);
-        const lvl = famLevel(rounded);
-        if (levelEl.firstChild) levelEl.firstChild.textContent = lvl + ' ';
-        if (pctSpan) pctSpan.textContent = '(' + rounded + '%)';
-        if (!done) tagEl._barRaf = requestAnimationFrame(frame);
-        else tagEl._barRaf = null;
+  // Lazy build, flip-below, horizontal clamp and --tt-arrow-x placement are
+  // handled by MindAttic.Components' tag.js (see MINDATTIC.COMPONENTS:TAG
+  // above, window.MindAtticTag). This page supplies only the tip's content
+  // (buildTooltip) and the familiarity-bar lerp, which runs after each
+  // placement via onShow.
+  MindAtticTag.init({
+    selector: '.tag',
+    tip: el => buildTooltip(el.dataset.skill),
+    tipClass: 'tag-tooltip',
+    onShow: function(tagEl, tt) {
+      // ── FAMILIARITY BAR LERP ──────────────────────────────────────────────
+      // Velocity-based animation: starts fast, decelerates as it nears the target.
+      //   vel *= pow(1 - decay, dt)   — exponential decay, frame-rate independent
+      //   cur += vel * dt             — integrate velocity into position
+      //
+      // The bar "surges then settles" rather than advancing at constant speed.
+      // At 80% (default), it reads as confident and earned. At 40%, it feels
+      // appropriately cautious. The physics matches the intent.
+      //
+      // `_barRaf` on the tag element cancels any in-progress animation if the
+      // user hovers out and back in before the previous run completes.
+      // Lerp-based bar fill: starts fast (big gap), decelerates to a smooth stop
+      const fill = tt.querySelector('.tip-bar-fill');
+      const levelEl = tt.querySelector('.tip-bar-level');
+      if (fill && levelEl) {
+        if (tagEl._barRaf) { cancelAnimationFrame(tagEl._barRaf); tagEl._barRaf = null; }
+        const targetPct = parseFloat(fill.dataset.target || fill.style.width) || 80;
+        fill.dataset.target = targetPct; // persist across re-hovers
+        // Start speed: initial pct/frame jump. Decay: how fast it decelerates (0–1, higher = faster stop)
+        const startSpeed = AppSettings.skill_fill_start_speed || 8;
+        const decay = AppSettings.skill_fill_decay || 0.06;
+        const pctSpan = levelEl.querySelector('.tip-bar-pct');
+        let cur = 0;
+        let vel = startSpeed; // current velocity in pct per frame
+        fill.style.width = '0%';
+        let lastTime = performance.now();
+        function frame(now) {
+          const dt60 = (now - lastTime) / (1000 / 60);
+          lastTime = now;
+          // Apply velocity then decay it
+          vel *= Math.pow(1 - decay, dt60);
+          cur += vel * dt60;
+          if (cur > targetPct) { cur = targetPct; vel = 0; }
+          const done = Math.abs(targetPct - cur) < 0.05 || (vel < 0.01 && cur < targetPct);
+          if (done) cur = targetPct;
+          fill.style.width = cur + '%';
+          const rounded = Math.round(cur);
+          const lvl = famLevel(rounded);
+          if (levelEl.firstChild) levelEl.firstChild.textContent = lvl + ' ';
+          if (pctSpan) pctSpan.textContent = '(' + rounded + '%)';
+          if (!done) tagEl._barRaf = requestAnimationFrame(frame);
+          else tagEl._barRaf = null;
+        }
+        tagEl._barRaf = requestAnimationFrame(frame);
       }
-      tagEl._barRaf = requestAnimationFrame(frame);
     }
-  }, true);
+  });
 
   // Cancel bar lerp when mouse leaves tag
   document.addEventListener('mouseleave', function(e) {
