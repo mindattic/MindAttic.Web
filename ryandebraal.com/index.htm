@@ -237,7 +237,8 @@
    differently in its own CSS on top. */
 /* A pill. With a .ma-tag__tip inside, hovering the pill shows the tip above it (or below, with
    .ma-tag__tip--below, when there is no room above). --tt-arrow-x moves the arrow when the tip has
-   been shifted to stay on screen. The tip's content is the page's. */
+   been shifted to stay on screen. tag.js (MindAtticTag.init) builds the tip on first hover and does
+   that placement; the tip's content and inner styling are the page's. */
 .ma-tag{display:inline-flex;align-items:center;font-family:var(--font-resume);font-size:11px;padding:2px 9px;background:var(--tag-bg);color:var(--tag-text);border:1px solid var(--tag-border);border-radius:20px;cursor:default;transition:all 0.12s;position:relative;white-space:nowrap;}
 /* Narrow screens: a long label wraps inside its pill instead of forcing a horizontal scrollbar. */
 @media(max-width:600px){.ma-tag{white-space:normal;max-width:100%;}}
@@ -248,6 +249,100 @@
 .ma-tag__tip--below::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--text);}
 .ma-tag:hover .ma-tag__tip{display:block;}
 </style>
+<script id="mindattic-components-tag-js">
+/* MindAttic.Components - Tag/tag.js
+   Places the hover tip of a .ma-tag pill (see tag.css). One delegated listener on the document
+   serves every tag, present and future, so a page that re-renders its tags never re-wires them.
+
+   On mouseenter of a .ma-tag:
+     1. Lazy build: when the tag has no .ma-tag__tip yet, tip(tagEl) is asked for the tip's content
+        (an HTML string or a Node; nothing/'' = this tag has no tip) and it is wrapped in
+        <span class="ma-tag__tip [tipClass]"> inside the tag. A tip already in the markup is used as is.
+     2. Flip below: the tip sits centered above the tag; with less than its height + margin above
+        the tag it gets .ma-tag__tip--below.
+     3. Keep on screen: when the centered tip would cross the left or right viewport edge (minus
+        margin), it is shifted to the nearest position that fits, and --tt-arrow-x moves the arrow
+        so it still points at the tag's center.
+
+     var tags = MindAtticTag.init({
+       tip: function (tagEl) { return SKILLS[tagEl.dataset.skill] ? '<b>...</b>' : ''; },
+       tipClass: 'tag-tooltip',            // extra class(es) for the page's inner styling
+       onShow: function (tagEl, tipEl) {}  // after each placement (e.g. animate something inside)
+     });
+     tags.place(tagEl);   tags.destroy();
+
+   The page supplies only the tip's content and its inner styling. */
+window.MindAtticTag = (function () {
+  'use strict';
+
+  function init(opts) {
+    opts = opts || {};
+    var selector = opts.selector || '.ma-tag';
+    var margin = opts.margin != null ? opts.margin : 10;
+    // Fallback size (the tip's CSS width, a typical height) when the tip cannot be measured.
+    var fallbackW = opts.width || 280;
+    var fallbackH = opts.height || 170;
+
+    function build(tagEl) {
+      var tip = tagEl.querySelector('.ma-tag__tip');
+      if (tip || typeof opts.tip !== 'function') return tip;
+      var content = opts.tip(tagEl);
+      if (content == null || content === '') return null;
+      tip = document.createElement('span');
+      tip.className = 'ma-tag__tip' + (opts.tipClass ? ' ' + opts.tipClass : '');
+      if (typeof content === 'string') tip.innerHTML = content; else tip.appendChild(content);
+      tagEl.appendChild(tip);
+      return tip;
+    }
+
+    function place(tagEl) {
+      var tip = build(tagEl);
+      if (!tip) return null;
+      // Back to the CSS default: centered above, arrow in the middle.
+      tip.classList.remove('ma-tag__tip--below');
+      tip.style.left = '';
+      tip.style.transform = '';
+      tip.style.removeProperty('--tt-arrow-x');
+
+      var r = tagEl.getBoundingClientRect();
+      var w = tip.offsetWidth || fallbackW;
+      var h = tip.offsetHeight || fallbackH;
+      var vw = document.documentElement.clientWidth || window.innerWidth;
+
+      if (r.top < h + margin) tip.classList.add('ma-tag__tip--below');
+
+      var tagCx = r.left + r.width / 2;
+      var idealLeft = tagCx - w / 2;
+      if (idealLeft < margin || idealLeft + w > vw - margin) {
+        var left = Math.max(margin, Math.min(idealLeft, vw - margin - w));
+        // The tip is positioned against the tag's padding box (.ma-tag is position:relative).
+        tip.style.left = (left - (r.left + tagEl.clientLeft)) + 'px';
+        tip.style.transform = 'none';
+        tip.style.setProperty('--tt-arrow-x', (tagCx - left) + 'px');
+      }
+      if (typeof opts.onShow === 'function') opts.onShow(tagEl, tip);
+      return tip;
+    }
+
+    function onEnter(e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var tagEl = t.closest(selector);
+      // mouseenter does not bubble, so the capture-phase listener sees one event per element
+      // entered; act only on the tag itself, not on every child the pointer crosses.
+      if (tagEl && tagEl === t) place(tagEl);
+    }
+
+    document.addEventListener('mouseenter', onEnter, true);
+    return {
+      place: place,
+      destroy: function () { document.removeEventListener('mouseenter', onEnter, true); },
+    };
+  }
+
+  return { init: init };
+})();
+</script>
 <!-- END MINDATTIC.COMPONENTS:TAG -->
 <!-- BEGIN MINDATTIC.COMPONENTS:TOOLTIP -->
 <style id="mindattic-components-tooltip-css">
@@ -3437,7 +3532,12 @@ function createWinterLayer() {
     snowSVG.setAttribute('viewBox', `0 0 ${w} ${h}`);
   }
   updateSVGViewBox();
-  const resizeH = ()=>updateSVGViewBox();
+  // stopFX() removes the SVG without calling cleanup(), so the listener drops itself once its SVG
+  // is gone; otherwise every Winter start would leave one more behind.
+  const resizeH = ()=>{
+    if (!snowSVG.isConnected) { window.removeEventListener('resize', resizeH); return; }
+    updateSVGViewBox();
+  };
   window.addEventListener('resize', resizeH);
 
   function buildSnowPath(heights, offsetY) {
@@ -3613,7 +3713,6 @@ const NEKO_SPRITE_COUNT = 32;
   const WASH_TIME = AppSettings.neko_wash_time;
   const SCRATCH_TIME = AppSettings.neko_scratch_time;
   const YAWN_TIME = 3;
-  const AWAKE_TIME = 3;
   const CLAW_TIME = 10;
 
   // Sprite size
@@ -3741,11 +3840,12 @@ const NEKO_SPRITE_COUNT = 32;
       };
       document.addEventListener("mousemove", this._mouseMoveHandler);
 
-      // Update bounds on resize
-      window.addEventListener("resize", () => {
+      // Update bounds on resize (kept so destroy() can remove it)
+      this._resizeHandler = () => {
         this.boundsWidth = document.documentElement.clientWidth - SPRITE_SIZE;
         this.boundsHeight = window.innerHeight - SPRITE_SIZE;
-      });
+      };
+      window.addEventListener("resize", this._resizeHandler);
 
       // Use provided start position, or random if not given
       if (this.x === 0 && this.y === 0) {
@@ -4305,6 +4405,9 @@ const NEKO_SPRITE_COUNT = 32;
     destroy() {
       if (this._mouseMoveHandler) {
         document.removeEventListener("mousemove", this._mouseMoveHandler);
+      }
+      if (this._resizeHandler) {
+        window.removeEventListener("resize", this._resizeHandler);
       }
       if (this.element && this.element.parentNode) {
         this.element.parentNode.removeChild(this.element);
@@ -5545,7 +5648,6 @@ function startCyberpunk() {
         const baseH = h*0.1 + Math.random()*h*0.12;
         const domeR = bw * 0.52 - 0.6; // subtract half stroke-width so arc fits flush
         const basY = h - baseH;
-        const domeCY = basY - domeR*0.6;
         // Base block
         bCol(c); c.fillRect(x, basY, bw, baseH);
         drawWindows(c, x, basY, bw, baseH);
@@ -6207,7 +6309,6 @@ function startSynthwave() {
     ctx.beginPath();
     ctx.rect(0, 0, w, horizon); // clip to sky
     ctx.clip();
-    const sliceCount = 8;
     const sliceGap = 3 + Math.floor(sunR / 25);
     for (let row = -sunR; row < sunR; row += sliceGap * 2) {
       ctx.beginPath();
