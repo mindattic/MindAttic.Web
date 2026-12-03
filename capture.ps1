@@ -7,11 +7,18 @@
 #   .\capture.ps1 mindattic.com -capture video screen 5
 #
 # Output: R:\MindAttic\Media\Capture\<site>\<site>_<timestamp>.<ext> (ISO 8601, ':' as '.'). Pages can also call window.mindattic.capture.raise(...).
-# Opens the Browser's Release deploy, R:\MindAttic\Apps\MindAttic.Browser\Release; rebuild it with
-# ..\MindAttic.Browser\run.ps1 -Redeploy (or its run.bat, 1) Redeploy).
+# Opens the Browser's deploy, <Release folder>\MindAttic.Browser (Get-MindAtticRelease in the agent standard's
+# paths.ps1); rebuild it with ..\MindAttic.Browser\run.ps1 -Redeploy (or its run.bat, 1) Redeploy, or /release).
 param([string]$Site = 'mindattic.com')
 
-$browser = 'R:\MindAttic\Apps\MindAttic.Browser\Release\MindAttic.Browser.exe'
+$paths = $null
+for ($d = $PSScriptRoot; $d -and -not $paths; $d = Split-Path -Parent $d) {
+    $p = Join-Path $d 'mindattic-agent-standard\shared\paths.ps1'
+    if (Test-Path -LiteralPath $p) { $paths = $p }
+}
+if (-not $paths) { throw 'paths.ps1 not found: this script expects the workspace root (with mindattic-agent-standard) above it.' }
+. $paths
+$browser = Join-Path (Get-MindAtticRelease) 'MindAttic.Browser\MindAttic.Browser.exe'
 if (-not (Test-Path $browser)) {
     throw "MindAttic Browser is not deployed at $browser. Run ..\MindAttic.Browser\run.ps1 -Redeploy first."
 }
