@@ -23,3 +23,8 @@ blob-report/
 # Generated IdiotProof replay archive: written by IdiotProof's Monitor, published by
 # MindAttic.Deploy's idiotproof-replays site, never committed
 /mindattic.com/idiotproof/replays/
+
+# Generated projects showcase: written by mindattic.com/tools/build-projects.ps1 from
+# projects/projects.json and the showcase root, never committed
+/mindattic.com/projects/index.htm
+/mindattic.com/projects/*/
