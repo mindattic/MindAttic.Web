@@ -2,7 +2,7 @@
 # MindAttic.Web
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/mindattic-web/)**
+[![MindAttic.Web tour](https://mindattic.com/projects/mindattic-web/shots/mindattic-web-hyperspace-shot-00.jpg)](https://mindattic.com/projects/mindattic-web/)
 <!-- /mindattic:showcase -->
 
 The MindAttic web family in one repo: the shared asset package MindAttic.Web.Shared and the four static sites that load it from jsDelivr, deployed together by one tag.
