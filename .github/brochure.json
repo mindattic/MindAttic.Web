@@ -2,12 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
   "kind": "web",
   "tagline": "Four hand-made websites. One shared toolkit. Zero build steps.",
-  "summary": "MindAttic.Web is the home of the four live MindAttic sites: single hand-authored HTML pages that pull their fonts, logos, effects and widgets from one tag-pinned CDN package and deploy together.",
+  "summary": "MindAttic.Web is the shared plan for the four live MindAttic sites, each in its own repo: single hand-authored HTML pages that pull their fonts, logos, effects and widgets from one tag-pinned CDN package and deploy together.",
   "pitchTitle": "Hand-crafted pages that still share everything",
   "pitch": [
     "Every page here is one HTML file you can read end to end. No framework, no bundler, no `npm install`: the file you edit is byte for byte the file the browser runs. Yet a change to a shared font, logo or animated backdrop reaches every site with a single release tag.",
     "That trick is MindAttic.Components. Its `web/` folder is served by jsDelivr at whole-number tags (`V1`, `V2`, ...) that are never moved once published, so what a site loads today is exactly what it loads tomorrow. Small widgets are spliced into each page between marker comments; heavy assets are cached once on the CDN and shared.",
-    "Deploys are linked and defensive. One command pins all four pages to the next tag, commits and pushes both repos, then refuses to upload anything until every asset the sites use is live on the CDN and matches its SHA-256 byte for byte. Only then do the pages go out by FTPS.",
+    "Deploys are linked and defensive. One command pins all four pages to the next tag, commits and pushes every repo, then refuses to upload anything until every asset the sites use is live on the CDN and matches its SHA-256 byte for byte. Only then do the pages go out by FTPS.",
     "The result is four very different sites, a landing page, an interactive resume, a charity playbook and a five-dimensional geometry museum, that share one look, one asset pipeline and one test suite."
   ],
   "audience": [
@@ -30,29 +30,29 @@
   ],
   "stepsTitle": "How a release goes out",
   "steps": [
-    { "title": "Edit a page or a component", "text": "Change a site's `index.htm` here, or a shared asset in MindAttic.Components, and open it straight from disk to see it." },
-    { "title": "Preflight", "text": "The linked deploy in MindAttic.Deploy checks both repos are clean, on `main`, current with origin, and that the asset manifest is up to date." },
-    { "title": "Pin and tag", "text": "Components are spliced into each page, every page is pinned to the next `V<n>` tag, and both repos and the tag are pushed." },
+    { "title": "Edit a page or a component", "text": "Change a site's `index.htm` in its repo, or a shared asset in MindAttic.Components, and open it straight from disk to see it." },
+    { "title": "Preflight", "text": "The linked deploy in MindAttic.Deploy checks every repo is clean, on `main`, current with origin, and that the asset manifest is up to date." },
+    { "title": "Pin and tag", "text": "Components are spliced into each page, every page is pinned to the next `V<n>` tag, and every repo and the tag are pushed." },
     { "title": "Gate, then upload", "text": "Every asset must be live on jsDelivr at that tag, byte-exact, before the four sites upload by FTPS." }
   ],
   "quickstart": {
     "title": "Open a site locally",
     "text": "Git, PowerShell and a browser are enough to view the pages; Node.js and Chrome run the tests.",
     "lang": "powershell",
-    "code": "git clone https://github.com/mindattic/MindAttic.Web.git\ngit clone https://github.com/mindattic/MindAttic.Components.git\nstart MindAttic.Web\\mindattic.com\\index.htm\ncd MindAttic.Components\\web\\tests\\package\nnpm ci\nnpm run test:local"
+    "code": "git clone https://github.com/mindattic/mindattic.com.git\ngit clone https://github.com/mindattic/MindAttic.Components.git\nstart mindattic.com\\index.htm\ncd MindAttic.Components\\web\\tests\\package\nnpm ci\nnpm run test:local"
   },
   "screenshots": [
-    { "src": "mindattic.com/docs/images/home-cyberspace.png", "caption": "mindattic.com: the wordmark and three links over the Cyberspace backdrop", "alt": "The MindAttic wordmark above three red-outlined buttons on a dark circuit-board backdrop" },
-    { "src": "mindattic.com/docs/images/tap-effects.png", "caption": "Tap anywhere on mindattic.com to set off a Cyberspace effect", "alt": "Drifting glyph rings and a schematic console window around the MindAttic wordmark" },
-    { "src": "ryandebraal.com/docs/images/theme-synthwave.png", "caption": "ryandebraal.com in the Synthwave theme", "alt": "A resume card in front of a neon sunset, wireframe mountains and a perspective grid" },
-    { "src": "ryandebraal.com/docs/images/theme-winter.png", "caption": "The Winter theme: snow that settles into drifts", "alt": "Snowflakes drifting over a pale blue background behind a resume card" },
-    { "src": "ryandebraal.com/docs/images/theme-light.png", "caption": "The default Light theme with the theme player and toolbar", "alt": "A resume card on a white background with a toolbar across the top" },
-    { "src": "mindatticcares.com/docs/images/home.png", "caption": "mindatticcares.com, the charity arm", "alt": "A black M with a red brush-stroke heart above the MindAttic Cares heading" },
-    { "src": "mindatticcares.com/docs/images/y2k-playbook.png", "caption": "The 19-section Y2K fundraiser playbook", "alt": "Y2K-era imagery above a two-column playbook table of contents" },
-    { "src": "mindatticcares.com/docs/images/childs-play.png", "caption": "The Child's Play giving track", "alt": "A green game-controller logo with an introduction and video poster" },
-    { "src": "Hyperspace/docs/images/hero.png", "caption": "Hyperspace: what a hyperdimensional object looks like passing through our world", "alt": "The Hyperspace landing screen with an Enter the Gallery button" },
-    { "src": "Hyperspace/docs/images/hypercube-slice.png", "caption": "The slice explorer cutting a rotating tesseract with 3D space", "alt": "Tesseract and penteract toggles above a purple cross-section solid" },
-    { "src": "Hyperspace/docs/images/hyperspace-gallery.png", "caption": "Inside the 159-exhibit Hyperspace Gallery", "alt": "Rows of glass display cases holding coloured wireframe polytopes" }
+    { "src": "docs/images/mindattic-com-home-cyberspace.png", "caption": "mindattic.com: the wordmark and three links over the Cyberspace backdrop", "alt": "The MindAttic wordmark above three red-outlined buttons on a dark circuit-board backdrop" },
+    { "src": "docs/images/mindattic-com-tap-effects.png", "caption": "Tap anywhere on mindattic.com to set off a Cyberspace effect", "alt": "Drifting glyph rings and a schematic console window around the MindAttic wordmark" },
+    { "src": "docs/images/ryandebraal-com-theme-synthwave.png", "caption": "ryandebraal.com in the Synthwave theme", "alt": "A resume card in front of a neon sunset, wireframe mountains and a perspective grid" },
+    { "src": "docs/images/ryandebraal-com-theme-winter.png", "caption": "The Winter theme: snow that settles into drifts", "alt": "Snowflakes drifting over a pale blue background behind a resume card" },
+    { "src": "docs/images/ryandebraal-com-theme-light.png", "caption": "The default Light theme with the theme player and toolbar", "alt": "A resume card on a white background with a toolbar across the top" },
+    { "src": "docs/images/mindatticcares-com-home.png", "caption": "mindatticcares.com, the charity arm", "alt": "A black M with a red brush-stroke heart above the MindAttic Cares heading" },
+    { "src": "docs/images/mindatticcares-com-y2k-playbook.png", "caption": "The 19-section Y2K fundraiser playbook", "alt": "Y2K-era imagery above a two-column playbook table of contents" },
+    { "src": "docs/images/mindatticcares-com-childs-play.png", "caption": "The Child's Play giving track", "alt": "A green game-controller logo with an introduction and video poster" },
+    { "src": "docs/images/hyperspace-hero.png", "caption": "Hyperspace: what a hyperdimensional object looks like passing through our world", "alt": "The Hyperspace landing screen with an Enter the Gallery button" },
+    { "src": "docs/images/hyperspace-hypercube-slice.png", "caption": "The slice explorer cutting a rotating tesseract with 3D space", "alt": "Tesseract and penteract toggles above a purple cross-section solid" },
+    { "src": "docs/images/hyperspace-hyperspace-gallery.png", "caption": "Inside the 159-exhibit Hyperspace Gallery", "alt": "Rows of glass display cases holding coloured wireframe polytopes" }
   ],
   "stack": ["HTML5", "CSS3", "Vanilla JavaScript", "Canvas 2D", "Three.js", "jsDelivr", "Playwright"],
   "ecosystem": {

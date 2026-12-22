@@ -1,4 +1,4 @@
-# Opens one of these sites in MindAttic Browser, served straight from this folder (https://<site>.local/),
+# Opens one of these sites in MindAttic Browser, served straight from its repo next to this one (https://<site>.local/),
 # so pages behave as deployed and can be recorded:
 #
 #   .\capture.ps1                                   # mindattic.com, just browse
@@ -22,9 +22,10 @@ $browser = Join-Path (Get-MindAtticRelease) 'MindAttic.Browser\MindAttic.Browser
 if (-not (Test-Path $browser)) {
     throw "MindAttic Browser is not deployed at $browser. Run ..\MindAttic.Browser\run.ps1 -Redeploy first."
 }
-$folder = Join-Path $PSScriptRoot $Site
+$workspace = Split-Path -Parent $PSScriptRoot
+$folder = Join-Path $workspace $Site
 if (-not (Test-Path (Join-Path $folder 'index.htm')) -and -not (Test-Path (Join-Path $folder 'index.html'))) {
-    $sites = Get-ChildItem $PSScriptRoot -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'index.htm*') } | ForEach-Object Name
-    throw "No site '$Site' here. Sites: $($sites -join ', ')"
+    $sites = Get-ChildItem $workspace -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'index.htm*') } | ForEach-Object Name
+    throw "No site '$Site' next to this repo. Sites: $($sites -join ', ')"
 }
 & $browser $folder @args

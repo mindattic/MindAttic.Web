@@ -8,10 +8,11 @@ status: living
 > below, and every epic is part of the milestone. Work that does not fit is out of scope until this milestone is
 > reached (owner, 2026-11-27, MAT-T319).
 >
-> This repo's bible is [`mindattic.com/docs/BIBLE.md`](../mindattic.com/docs/BIBLE.md); each other site keeps its
+> This repo's bible is [`mindattic.com/docs/BIBLE.md`](https://github.com/mindattic/mindattic.com/blob/main/docs/BIBLE.md); each other site keeps its
 > own `<site>/docs/BIBLE.md`.
 
 ## 1. What this is
+The shared plan; the site pages live in their own repos since 2026-12-22 (MAT-T757).
 The four hand-authored static MindAttic sites (mindattic.com, ryandebraal.com, mindatticcares.com, Hyperspace),
 loading their shared fonts, logos, effects and widgets from MindAttic.Components on jsDelivr.
 

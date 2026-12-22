@@ -13,7 +13,7 @@ status: living
 ## 1. Product definition
 In `docs/ECOSYSTEM.md` this is a **product**: the four hand-authored MindAttic sites (mindattic.com, mindatticcares.com, ryandebraal.com and the playbook), built on the shared web components.
 
-MindAttic.Web is the family of four hand-authored static MindAttic sites: mindattic.com (the front door),
+MindAttic.Web is the plan for the family of four hand-authored static MindAttic sites, each in its own repo since 2026-12-22 (MAT-T757): mindattic.com (the front door),
 ryandebraal.com (an interactive, themeable resume), mindatticcares.com (MindAttic Cares' public event playbooks) and
 Hyperspace (a field guide to five-dimensional objects at mindattic.com/hyperspace). Each is one `index.htm` with no
 build step, loading its shared fonts, logos, effects and widgets from MindAttic.Components on jsDelivr at one pinned

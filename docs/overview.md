@@ -1,10 +1,10 @@
 # MindAttic.Web
 
-The MindAttic web family's four static sites: hand-made single pages that load their shared fonts, logos, effects and widgets from [MindAttic.Components](https://github.com/mindattic/MindAttic.Components) on jsDelivr, deployed together by one tag.
+The shared home of the MindAttic web family (plan, release charter and capture script). Its four static sites each live in their own repo: hand-made single pages that load their shared fonts, logos, effects and widgets from [MindAttic.Components](https://github.com/mindattic/MindAttic.Components) on jsDelivr, deployed together by one tag.
 
-[![HTML5](https://img.shields.io/badge/HTML5-hand--authored-e34f26)](../mindattic.com/index.htm) [![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e)](https://github.com/mindattic/MindAttic.Components/tree/main/web/components) [![jsDelivr](https://img.shields.io/badge/CDN-jsDelivr-e84d3d)](#how-the-cdn-serves-the-shared-package) [![Tests](https://img.shields.io/badge/tests-Playwright-2ead33)](https://github.com/mindattic/MindAttic.Components/tree/main/web/tests/package) [![Status](https://img.shields.io/badge/status-live-2ea043)](https://mindattic.com)
+[![HTML5](https://img.shields.io/badge/HTML5-hand--authored-e34f26)](https://github.com/mindattic/mindattic.com/blob/main/index.htm) [![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e)](https://github.com/mindattic/MindAttic.Components/tree/main/web/components) [![jsDelivr](https://img.shields.io/badge/CDN-jsDelivr-e84d3d)](#how-the-cdn-serves-the-shared-package) [![Tests](https://img.shields.io/badge/tests-Playwright-2ead33)](https://github.com/mindattic/MindAttic.Components/tree/main/web/tests/package) [![Status](https://img.shields.io/badge/status-live-2ea043)](https://mindattic.com)
 
-![The mindattic.com home page: the MindAttic wordmark above three red-outlined buttons on the dark Cyberspace backdrop, all of it loaded from MindAttic.Components](../mindattic.com/docs/images/home-cyberspace.png)
+![The mindattic.com home page: the MindAttic wordmark above three red-outlined buttons on the dark Cyberspace backdrop, all of it loaded from MindAttic.Components](images/mindattic-com-home-cyberspace.png)
 
 Try it: [mindattic.com](https://mindattic.com), [ryandebraal.com](https://ryandebraal.com), [mindatticcares.com](https://mindatticcares.com/), [mindattic.com/hyperspace](https://mindattic.com/hyperspace/)
 
@@ -26,10 +26,10 @@ after it comes the last milestone, MS-161, which proves every site's behaviour w
 
 | Member | What it is | Live |
 |---|---|---|
-| [mindattic.com](../mindattic.com/README.md) | Ryan DeBraal's front door: the MindAttic wordmark, three links and a tap-to-play Cyberspace backdrop | [mindattic.com](https://mindattic.com) |
-| [ryandebraal.com](../ryandebraal.com/README.md) | A resume that is its own work sample: 16 animated themes, 3 profiles, Markdown, HTML and PDF export | [ryandebraal.com](https://ryandebraal.com) |
-| [mindatticcares.com](../mindatticcares.com/README.md) | MindAttic Cares, the charity arm: open fundraising-event playbooks | [mindatticcares.com](https://mindatticcares.com/) |
-| [Hyperspace](../Hyperspace/README.md) | A field guide to five-dimensional objects: hypercube explorers and a 3D gallery of 159 exhibits | [mindattic.com/hyperspace](https://mindattic.com/hyperspace/) |
+| [mindattic.com](https://github.com/mindattic/mindattic.com/blob/main/README.md) | Ryan DeBraal's front door: the MindAttic wordmark, three links and a tap-to-play Cyberspace backdrop | [mindattic.com](https://mindattic.com) |
+| [ryandebraal.com](https://github.com/mindattic/ryandebraal.com/blob/main/README.md) | A resume that is its own work sample: 16 animated themes, 3 profiles, Markdown, HTML and PDF export | [ryandebraal.com](https://ryandebraal.com) |
+| [mindatticcares.com](https://github.com/mindattic/mindatticcares.com/blob/main/README.md) | MindAttic Cares, the charity arm: open fundraising-event playbooks | [mindatticcares.com](https://mindatticcares.com/) |
+| [Hyperspace](https://github.com/mindattic/Hyperspace/blob/main/README.md) | A field guide to five-dimensional objects: hypercube explorers and a 3D gallery of 159 exhibits | [mindattic.com/hyperspace](https://mindattic.com/hyperspace/) |
 
 The shared package (the Cyberspace engine, SacredGeometry, the Hyperspace shape library and Reader, the
 Outfit and Attic fonts, UI widgets, the ryandebraal.com themes and each site's logos and art) is the `web/`
@@ -41,9 +41,9 @@ folder of [MindAttic.Components](https://github.com/mindattic/MindAttic.Componen
 Prerequisites: Git, PowerShell, Node.js and Google Chrome (for the tests). MindAttic.Components is cloned next to this repo.
 
 ```powershell
-git clone https://github.com/mindattic/MindAttic.Web.git
+git clone https://github.com/mindattic/mindattic.com.git
 git clone https://github.com/mindattic/MindAttic.Components.git
-start MindAttic.Web\mindattic.com\index.htm          # any site opens straight from disk
+start mindattic.com\index.htm          # any site opens straight from disk
 cd MindAttic.Components\web\tests\package
 npm ci
 npm run test:local                     # package + all sites, CDN answered from the working trees
@@ -53,7 +53,7 @@ You should see the page with its backdrop and fonts, and the test run end with e
 
 ### Record or screenshot a site
 
-`capture.ps1` opens a site in [MindAttic Browser](https://github.com/mindattic/MindAttic.Browser), served from this folder at `https://<site>.local/`:
+`capture.ps1` opens a site in [MindAttic Browser](https://github.com/mindattic/MindAttic.Browser), served from its repo next to this one at `https://<site>.local/`:
 
 ```powershell
 .\capture.ps1 ryandebraal.com -capture video          # film from open to close
@@ -66,17 +66,17 @@ Output goes to `R:\MindAttic\Media\Capture\<site>\<site>_<timestamp>.<ext>` (for
 
 ```text
 MindAttic.Web/
-  README.md  AGENTS.md  CLAUDE.md  .gitignore  capture.ps1
-  mindattic.com/                           index.htm, idiotproof/ legal pages and dataset, docs/
-  ryandebraal.com/                         index.htm, docs/
-  mindatticcares.com/                      index.htm, docs/
-  Hyperspace/                              index.htm, docs/
+  README.md  AGENTS.md  CLAUDE.md  .gitignore  capture.ps1  docs/
+mindattic.com/                             index.htm, idiotproof/ legal pages and dataset, projects/, docs/
+ryandebraal.com/                           index.htm, docs/
+mindatticcares.com/                        index.htm, docs/
+Hyperspace/                                index.htm, docs/
 ```
 
-Each member keeps its own README, docs and tools. The shared package is a sibling checkout,
+All five are separate repos, cloned side by side. Each site keeps its own README, docs and tools. The shared package is a sibling checkout,
 `../MindAttic.Components`: its `web/build/build-sites.mjs` finds the pages at
-`../../MindAttic.Web/<site>/index.htm`, and the Hyperspace page falls back to
-`../../MindAttic.Components/web/components/Hyperspace/hyperspace.js` when opened from disk. Other repos
+`../../<site>/index.htm`, and the Hyperspace page falls back to
+`../MindAttic.Components/web/components/Hyperspace/hyperspace.js` when opened from disk. Other repos
 (MindAttic.Psst, Tutor, MindAttic.Deploy) sit next to it at `../<Repo>`.
 
 ## How the CDN serves the shared package
@@ -101,7 +101,7 @@ Details: [PIPELINES](https://github.com/mindattic/MindAttic.Components/blob/main
 ## Deployment
 
 [MindAttic.Deploy](https://github.com/mindattic/MindAttic.Deploy) owns deployment. Its linked group
-`mindattic-web` is MindAttic.Components plus the four sites here: deploying any site deploys all of them.
+`mindattic-web` is MindAttic.Components plus the four site repos: deploying any site deploys all of them.
 
 ```powershell
 cd ..\MindAttic.Deploy
@@ -111,13 +111,13 @@ npm run deploy -- --uiux               # or: --site mindattic.com (any member de
 
 A linked deploy:
 
-1. Preflight: both repos are clean, on `main` and not behind origin, and the asset manifest is current.
+1. Preflight: every repo is clean, on `main` and not behind origin, and the asset manifest is current.
 2. Computes the next MindAttic.Components tag.
 3. Runs each site's preDeploy hook, `build-sites.ps1 -Site <site> -Tag V<n>`, which splices the
    components and pins the page to that tag, then stamps each page's Last Updated line.
-4. Commits those changes here as "Pin MindAttic.Components V<n>".
+4. Commits those changes in each site's repo as "Pin MindAttic.Components V<n>".
 5. Tags the MindAttic.Components commit.
-6. Pushes both repos and the tag.
+6. Pushes every repo and the tag.
 7. CDN gate: every asset the sites use must be live at that tag, byte-exact.
 8. Uploads by FTPS in order: ryandebraal.com, mindatticcares.com, Hyperspace, mindattic.com.
 
@@ -135,10 +135,10 @@ checks the real sites and the real CDN. Each member with Codex docs also runs `t
 ## Documentation
 
 - [MindAttic.Components web docs](https://github.com/mindattic/MindAttic.Components/tree/main/docs/web): BIBLE, user stories, assets, pipelines
-- [mindattic.com](../mindattic.com/README.md): [BIBLE](../mindattic.com/docs/BIBLE.md), [user stories](../mindattic.com/docs/USER_STORIES.md)
-- [ryandebraal.com](../ryandebraal.com/README.md): [BIBLE](../ryandebraal.com/docs/BIBLE.md), [user stories](../ryandebraal.com/docs/USER_STORIES.md)
-- [mindatticcares.com](../mindatticcares.com/README.md): [BIBLE](../mindatticcares.com/docs/BIBLE.md), [user stories](../mindatticcares.com/docs/USER_STORIES.md)
-- [Hyperspace](../Hyperspace/README.md)
+- [mindattic.com](https://github.com/mindattic/mindattic.com/blob/main/README.md): [BIBLE](https://github.com/mindattic/mindattic.com/blob/main/docs/BIBLE.md), [user stories](https://github.com/mindattic/mindattic.com/blob/main/docs/USER_STORIES.md)
+- [ryandebraal.com](https://github.com/mindattic/ryandebraal.com/blob/main/README.md): [BIBLE](https://github.com/mindattic/ryandebraal.com/blob/main/docs/BIBLE.md), [user stories](https://github.com/mindattic/ryandebraal.com/blob/main/docs/USER_STORIES.md)
+- [mindatticcares.com](https://github.com/mindattic/mindatticcares.com/blob/main/README.md): [BIBLE](https://github.com/mindattic/mindatticcares.com/blob/main/docs/BIBLE.md), [user stories](https://github.com/mindattic/mindatticcares.com/blob/main/docs/USER_STORIES.md)
+- [Hyperspace](https://github.com/mindattic/Hyperspace/blob/main/README.md)
 - Agent instructions: [AGENTS.md](../AGENTS.md)
 
 ## License
