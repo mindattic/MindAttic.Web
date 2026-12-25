@@ -5,7 +5,7 @@ Every tracked source file and the ticket in this repo's tree that accounts for i
 `tickets ledger MindAttic.Web`. Rows marked `assigned`
 are written by agents and kept on regeneration; a folder row (ending in `/`) covers every file under it.
 
-**Accounted: 27 of 27 files (100%).** Unseated: 0. Unaccounted: 0.
+**Accounted: 21 of 21 files (100%).** Unseated: 0. Unaccounted: 0.
 
 ## Assigned
 
@@ -27,16 +27,12 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `mindattic.com/idiotproof/privacy-policy.htm` | M.WEB-T41 | assigned | the story names the legal pages; IdiotProof's content hosted here |
 | `mindattic.com/idiotproof/terms-of-use.htm` | M.WEB-T41 | assigned |  |
 | `mindattic.com/index.htm` | M.WEB-T38 | assigned | the front door (stories T39 to T41) with its tour (M.WEB-T71) and spliced Components blocks (T57, generated); credit to the comment rename M.WEB-T25 discounted (R22) |
-| `mindattic.com/README.htm` | M.WEB-T79 | assigned | generated; credit to M.WEB-T56 a retirement sweep (R22) |
-| `mindattic.com/tools/build-readme.ps1` | M.WEB-T79 | assigned | removal |
 | `mindattic.com/tools/codex.ps1` | M.WEB-T78 | assigned | one of three drifted copies |
 | `mindatticcares.com/.claude/hooks/inject-digest.ps1` | M.WEB-T78 | assigned | one of three drifted copies |
 | `mindatticcares.com/.claude/hooks/quickload-on-do.ps1` | M.WEB-T74 | assigned | drifted copy of the shared hook (R14) |
 | `mindatticcares.com/.claude/settings.json` | M.WEB-T74 | assigned |  |
 | `mindatticcares.com/.claude/statusline.ps1` | M.WEB-T74 | assigned | fossil copy of the shared statusline |
 | `mindatticcares.com/index.htm` | M.WEB-T48 | assigned | the playbooks (T49 to T52); credit to M.WEB-T25 discounted |
-| `mindatticcares.com/README.htm` | M.WEB-T79 | assigned | generated |
-| `mindatticcares.com/tools/build-readme.ps1` | M.WEB-T79 | assigned | removal |
 | `mindatticcares.com/tools/codex.ps1` | M.WEB-T78 | assigned | one of three drifted copies |
 | `ryandebraal.com/.claude/hooks/inject-digest.ps1` | M.WEB-T78 | assigned | one of three drifted copies |
 | `ryandebraal.com/.claude/hooks/quickload-on-do.ps1` | M.WEB-T74 | assigned | drifted copy of the shared hook (R14) |
@@ -45,8 +41,6 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `ryandebraal.com/.claude/settings.local.json` | M.WEB-T76 | assigned | should not be tracked |
 | `ryandebraal.com/.claude/statusline.ps1` | M.WEB-T74 | assigned | fossil copy of the shared statusline |
 | `ryandebraal.com/index.htm` | M.WEB-T42 | assigned | the resume (T43 to T47); THEMES-JS block is spliced from Components; credit to M.WEB-T25 discounted |
-| `ryandebraal.com/README.htm` | M.WEB-T79 | assigned | generated |
-| `ryandebraal.com/tools/build-readme.ps1` | M.WEB-T79 | assigned | removal |
 | `ryandebraal.com/tools/codex.ps1` | M.WEB-T78 | assigned | one of three drifted copies |
 
 ## Every file
@@ -63,20 +57,14 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `mindattic.com/idiotproof/privacy-policy.htm` | accounted | M.WEB-T41 | assigned |  |
 | `mindattic.com/idiotproof/terms-of-use.htm` | accounted | M.WEB-T41 | assigned |  |
 | `mindattic.com/index.htm` | accounted | M.WEB-T38 | assigned |  |
-| `mindattic.com/README.htm` | accounted | M.WEB-T79 | assigned |  |
-| `mindattic.com/tools/build-readme.ps1` | accounted | M.WEB-T79 | assigned |  |
 | `mindattic.com/tools/codex.ps1` | accounted | M.WEB-T78 | assigned |  |
 | `mindatticcares.com/.claude/hooks/inject-digest.ps1` | accounted | M.WEB-T78 | assigned |  |
 | `mindatticcares.com/.claude/hooks/quickload-on-do.ps1` | accounted | M.WEB-T74 | assigned |  |
 | `mindatticcares.com/.claude/statusline.ps1` | accounted | M.WEB-T74 | assigned |  |
 | `mindatticcares.com/index.htm` | accounted | M.WEB-T48 | assigned |  |
-| `mindatticcares.com/README.htm` | accounted | M.WEB-T79 | assigned |  |
-| `mindatticcares.com/tools/build-readme.ps1` | accounted | M.WEB-T79 | assigned |  |
 | `mindatticcares.com/tools/codex.ps1` | accounted | M.WEB-T78 | assigned |  |
 | `ryandebraal.com/.claude/hooks/inject-digest.ps1` | accounted | M.WEB-T78 | assigned |  |
 | `ryandebraal.com/.claude/hooks/quickload-on-do.ps1` | accounted | M.WEB-T74 | assigned |  |
 | `ryandebraal.com/.claude/statusline.ps1` | accounted | M.WEB-T74 | assigned |  |
 | `ryandebraal.com/index.htm` | accounted | M.WEB-T42 | assigned |  |
-| `ryandebraal.com/README.htm` | accounted | M.WEB-T79 | assigned |  |
-| `ryandebraal.com/tools/build-readme.ps1` | accounted | M.WEB-T79 | assigned |  |
 | `ryandebraal.com/tools/codex.ps1` | accounted | M.WEB-T78 | assigned |  |
